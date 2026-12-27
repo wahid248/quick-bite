@@ -38,3 +38,6 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### OpenCode (machine-specific; global config lives in ~/.config/opencode) ###
+opencode.json

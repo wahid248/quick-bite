@@ -1,0 +1,28 @@
+# Version catalog.
+#
+# Three rules:
+# 1. Only plugin versions are pinned here. Everything else is managed by the
+#    Spring Boot BOM (spring-boot-dependencies), so library entries carry NO
+#    version — pinning them here would duplicate, and eventually contradict,
+#    the BOM. :backend:app gets the BOM automatically from the Boot plugin;
+#    library modules import it explicitly in their build files.
+# 2. Every version below was verified against Maven Central; no placeholders.
+# 3. Library entries exist only when a build script uses them. An entry is
+#    added in the same change as the dependency declaration that consumes it —
+#    the catalog mirrors the build, not the roadmap.
+
+[versions]
+spring-boot = "4.2.1"
+spring-dependency-management = "1.1.7"
+
+[libraries]
+# --- Spring Boot starters (versions from the BOM) ---
+spring-boot-starter = { module = "org.springframework.boot:spring-boot-starter" }
+spring-boot-starter-web = { module = "org.springframework.boot:spring-boot-starter-web" }
+spring-boot-starter-validation = { module = "org.springframework.boot:spring-boot-starter-validation" }
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
+
+[plugins]
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "spring-dependency-management" }
+quickbite-java-conventions = { id = "quickbite.java-conventions" }
