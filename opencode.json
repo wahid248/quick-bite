@@ -10,7 +10,27 @@
       "models": {
         "qwen3.8:27b": { "name": "Qwen3.8 27B (Dense)" },
         "qwen3.6:35b": { "name": "Qwen3.6 35B" },
-        "mistral:latest": { "name": "Mistral 7B" }
+        "qwen3:14b": { "name": "Qwen3 14B" }
+      }
+    },
+    "basalt": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Basalt",
+      "options": {
+        "baseURL": "http://localhost:50761/v1",
+        "timeout": 600000,
+        "setCacheKey": true
+      },
+      "models": {
+        "Qwen4-35B-A3B-MXFP8": {
+          "name": "Qwen4 35B A3B MXFP8",
+          "tool_call": true,
+          "reasoning": true,
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        }
       }
     }
   }
